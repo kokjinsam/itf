@@ -1,0 +1,10 @@
+[package]
+name = "itf-rs-oracle"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+itf = "=0.4.0"
+num-bigint = "0.4"
+serde_json = "1"

@@ -1,0 +1,4 @@
+{
+  "vars": ["option"],
+  "states": [{"option": {"tag": "Some", "value": {"#bigint": "42"}}}]
+}
