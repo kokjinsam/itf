@@ -28,6 +28,7 @@ defmodule ITF.MixProject do
   defp deps do
     [
       {:jason, "~> 1.4"},
+      {:apalachex, "~> 0.1.1", only: :test, runtime: false},
       {:code_style, "~> 0.1.1", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
