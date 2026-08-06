@@ -17,6 +17,7 @@ setup:
       "rust|https://github.com/code-lever/asdf-rust.git"
       "just|https://github.com/olofvndrhr/asdf-just.git"
       "apalache|https://github.com/kokjinsam/asdf-apalache.git"
+      "github-cli|https://github.com/bartlomiejdanek/asdf-github-cli.git"
     )
 
     for entry in "${plugins[@]}"; do
@@ -69,6 +70,7 @@ doctor:
     require_selection rust 1.85.0
     require_selection just 1.54.0
     require_selection apalache 0.58.3
+    require_selection github-cli 2.87.3
 
     require_path erlang erl
     require_path elixir elixir
@@ -77,6 +79,7 @@ doctor:
     require_path rust cargo
     require_path just just
     require_path apalache apalache-mc
+    require_path github-cli gh
 
     otp_release="$(asdf exec erl -noshell -eval 'io:format("~s", [erlang:system_info(otp_release)]), halt().')"
     [[ "$otp_release" == "27" ]] || fail "Erlang OTP release: expected 27, found $otp_release"
@@ -94,6 +97,7 @@ doctor:
     [[ "$(asdf exec cargo --version)" == cargo\ 1.85.0\ * ]] || fail "unexpected cargo version"
     [[ "$(asdf exec just --version)" == "just 1.54.0" ]] || fail "unexpected just version"
     [[ "$(asdf exec apalache-mc version)" == "0.58.3" ]] || fail "unexpected Apalache version"
+    [[ "$(asdf exec gh --version | awk 'NR == 1 { print $3 }')" == "2.87.3" ]] || fail "unexpected GitHub CLI version"
 
 deps:
     mix local.hex 2.4.2 --force
@@ -131,3 +135,6 @@ test-apalache:
       java_home="$(asdf where java)"
     fi
     JAVA_HOME="$java_home" PATH="$java_home/bin:$PATH" mix test --include apalache test/apalache/real_apalache_test.exs
+
+release:
+    scripts/release.sh

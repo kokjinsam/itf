@@ -96,6 +96,13 @@ and Java setup actions. Its minimum lane is intentionally explicit at Elixir
 the same public Justfile recipes used locally. Mix continues to own Hex and
 Elixir dependencies, and Cargo continues to own the Rust oracle dependencies.
 
+## Maintainer release
+
+From a clean, synchronized `main`, run `just release` and review the guarded
+preflight summary before confirming the exact release tag. The command runs all
+release gates, publishes to Hex, pushes only the tag, and creates the GitHub
+release; partial failures require manual recovery.
+
 ## License
 
 MIT License. See `LICENSE`.
