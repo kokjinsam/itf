@@ -17,16 +17,10 @@ jobs:
       - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
         with:
           asdf_version: 0.16.5
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.asdf/installs/just/1.54.0
-            ~/.asdf/downloads/just/1.54.0
-          key: asdf-cli-${{ runner.os }}-${{ runner.arch }}-0.16.5-just-1.54.0-${{ hashFiles('.tool-versions') }}
       - name: Install just
         run: |
           asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
-          asdf install just 1.54.0
+          asdf install just
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           elixir-version: 1.18.4
@@ -34,15 +28,6 @@ jobs:
           version-type: strict
           install-hex: false
           install-rebar: false
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.mix
-            ~/.hex
-            ~/.cache/rebar3
-            deps
-            _build
-          key: mix-${{ runner.os }}-${{ runner.arch }}-otp-27.0-elixir-1.18.4-${{ github.job }}-${{ hashFiles('mix.lock') }}
       - run: asdf exec just deps
       - run: asdf exec just test-minimum
 
@@ -54,31 +39,16 @@ jobs:
       - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
         with:
           asdf_version: 0.16.5
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.asdf/installs/just/1.54.0
-            ~/.asdf/downloads/just/1.54.0
-          key: asdf-cli-${{ runner.os }}-${{ runner.arch }}-0.16.5-just-1.54.0-${{ hashFiles('.tool-versions') }}
       - name: Install just
         run: |
           asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
-          asdf install just 1.54.0
+          asdf install just
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           version-type: strict
           version-file: .tool-versions
           install-hex: false
           install-rebar: false
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.mix
-            ~/.hex
-            ~/.cache/rebar3
-            deps
-            _build
-          key: mix-${{ runner.os }}-${{ runner.arch }}-otp-27.0-elixir-1.20.0-otp-27-${{ github.job }}-${{ hashFiles('mix.lock') }}
       - run: asdf exec just deps
       - run: asdf exec just check
 
@@ -90,86 +60,46 @@ jobs:
       - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
         with:
           asdf_version: 0.16.5
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.asdf/installs/just/1.54.0
-            ~/.asdf/downloads/just/1.54.0
-          key: asdf-cli-${{ runner.os }}-${{ runner.arch }}-0.16.5-just-1.54.0-${{ hashFiles('.tool-versions') }}
       - name: Install just
         run: |
           asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
-          asdf install just 1.54.0
+          asdf install just
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           version-type: strict
           version-file: .tool-versions
           install-hex: false
           install-rebar: false
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.mix
-            ~/.hex
-            ~/.cache/rebar3
-            deps
-            _build
-          key: mix-${{ runner.os }}-${{ runner.arch }}-otp-27.0-elixir-1.20.0-otp-27-${{ github.job }}-${{ hashFiles('mix.lock') }}
       - run: asdf exec just deps
       - run: asdf exec just docs
       - run: asdf exec just package-audit
       - run: asdf exec just consumer-smoke
 
   oracle:
-    name: itf-rs 0.4.0 oracle / Rust 1.85.0
+    name: itf-rs 0.4.0 oracle
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
         with:
           asdf_version: 0.16.5
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.asdf/installs/just/1.54.0
-            ~/.asdf/downloads/just/1.54.0
-            ~/.asdf/installs/rust/1.85.0
-            ~/.asdf/downloads/rust/1.85.0
-          key: asdf-cli-${{ runner.os }}-${{ runner.arch }}-0.16.5-just-1.54.0-rust-1.85.0-${{ hashFiles('.tool-versions') }}
       - name: Install just and Rust
         run: |
           asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
           asdf plugin add rust https://github.com/code-lever/asdf-rust.git
-          asdf install just 1.54.0
-          asdf install rust 1.85.0
+          asdf install just
+          asdf install rust
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           version-type: strict
           version-file: .tool-versions
           install-hex: false
           install-rebar: false
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.mix
-            ~/.hex
-            ~/.cache/rebar3
-            deps
-            _build
-          key: mix-${{ runner.os }}-${{ runner.arch }}-otp-27.0-elixir-1.20.0-otp-27-${{ github.job }}-${{ hashFiles('mix.lock') }}
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.cargo/registry/index
-            ~/.cargo/registry/cache
-            ~/.cargo/git/db
-            test/oracle/itf_rs/target
-          key: cargo-${{ runner.os }}-${{ runner.arch }}-rust-1.85.0-${{ hashFiles('test/oracle/itf_rs/Cargo.lock') }}
       - run: asdf exec just deps
       - run: asdf exec just test-oracle
 
   real-apalache:
-    name: Real Apalache 0.58.3
+    name: Real Apalache
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -177,20 +107,12 @@ jobs:
       - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
         with:
           asdf_version: 0.16.5
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.asdf/installs/just/1.54.0
-            ~/.asdf/downloads/just/1.54.0
-            ~/.asdf/installs/apalache/0.58.3
-            ~/.asdf/downloads/apalache/0.58.3
-          key: asdf-cli-${{ runner.os }}-${{ runner.arch }}-0.16.5-just-1.54.0-apalache-0.58.3-${{ hashFiles('.tool-versions') }}
       - name: Install just and Apalache
         run: |
           asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
           asdf plugin add apalache https://github.com/kokjinsam/asdf-apalache.git
-          asdf install just 1.54.0
-          asdf install apalache 0.58.3
+          asdf install just
+          asdf install apalache
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           version-type: strict
@@ -202,14 +124,5 @@ jobs:
           distribution: temurin
           java-version-file: .tool-versions
       - run: asdf exec apalache-mc version
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.mix
-            ~/.hex
-            ~/.cache/rebar3
-            deps
-            _build
-          key: mix-${{ runner.os }}-${{ runner.arch }}-otp-27.0-elixir-1.20.0-otp-27-${{ github.job }}-${{ hashFiles('mix.lock') }}
       - run: asdf exec just deps
       - run: asdf exec just test-apalache
