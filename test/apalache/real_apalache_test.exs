@@ -52,6 +52,7 @@ defmodule ITF.RealApalacheTest do
 
     refute File.exists?(staging_parent)
     File.mkdir!(staging_parent)
+    "../../.tool-versions" |> Path.expand(__DIR__) |> File.cp!(Path.join(staging_parent, ".tool-versions"))
 
     source = Path.join(staging_parent, "#{name}.tla")
     config = Path.join(staging_parent, "#{name}.cfg")
