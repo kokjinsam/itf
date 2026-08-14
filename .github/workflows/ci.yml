@@ -14,13 +14,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
-        with:
-          asdf_version: 0.16.5
-      - name: Install just
-        run: |
-          asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
-          asdf install just
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           elixir-version: 1.18.4
@@ -28,75 +21,76 @@ jobs:
           version-type: strict
           install-hex: false
           install-rebar: false
-      - run: asdf exec just deps
-      - run: asdf exec just test-minimum
+      - uses: kokjinsam/setup-just@b9f410dbf89011f35a769946349ac7e2f040dbd0 # v1.0.0
+        with:
+          version-type: strict
+          version-file: .tool-versions
+      - run: just deps
+      - run: just test-minimum
 
   current:
     name: Quality / Elixir 1.20.0 / OTP 27.0
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
-        with:
-          asdf_version: 0.16.5
-      - name: Install just
-        run: |
-          asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
-          asdf install just
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           version-type: strict
           version-file: .tool-versions
           install-hex: false
           install-rebar: false
-      - run: asdf exec just deps
-      - run: asdf exec just check
+      - uses: kokjinsam/setup-just@b9f410dbf89011f35a769946349ac7e2f040dbd0 # v1.0.0
+        with:
+          version-type: strict
+          version-file: .tool-versions
+      - run: just deps
+      - run: just check
 
   docs-package:
     name: Documentation and package
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
-        with:
-          asdf_version: 0.16.5
-      - name: Install just
-        run: |
-          asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
-          asdf install just
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           version-type: strict
           version-file: .tool-versions
           install-hex: false
           install-rebar: false
-      - run: asdf exec just deps
-      - run: asdf exec just docs
-      - run: asdf exec just package-audit
-      - run: asdf exec just consumer-smoke
+      - uses: kokjinsam/setup-just@b9f410dbf89011f35a769946349ac7e2f040dbd0 # v1.0.0
+        with:
+          version-type: strict
+          version-file: .tool-versions
+      - run: just deps
+      - run: just docs
+      - run: just package-audit
+      - run: just consumer-smoke
 
   oracle:
     name: itf-rs 0.4.0 oracle
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
+      - uses: kokjinsam/read-tool-versions@780f699e410c39a659d766627a58d8c8332701aa
+        id: versions
         with:
-          asdf_version: 0.16.5
-      - name: Install just and Rust
-        run: |
-          asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
-          asdf plugin add rust https://github.com/code-lever/asdf-rust.git
-          asdf install just
-          asdf install rust
+          required-tools: rust
+      - uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659 # v1.17.0
+        with:
+          toolchain: ${{ steps.versions.outputs.rust }}
+          cache: false
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           version-type: strict
           version-file: .tool-versions
           install-hex: false
           install-rebar: false
-      - run: asdf exec just deps
-      - run: asdf exec just test-oracle
+      - uses: kokjinsam/setup-just@b9f410dbf89011f35a769946349ac7e2f040dbd0 # v1.0.0
+        with:
+          version-type: strict
+          version-file: .tool-versions
+      - run: just deps
+      - run: just test-oracle
 
   real-apalache:
     name: Real Apalache
@@ -104,15 +98,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      - uses: asdf-vm/actions/setup@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
-        with:
-          asdf_version: 0.16.5
-      - name: Install just and Apalache
-        run: |
-          asdf plugin add just https://github.com/olofvndrhr/asdf-just.git
-          asdf plugin add apalache https://github.com/kokjinsam/asdf-apalache.git
-          asdf install just
-          asdf install apalache
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
           version-type: strict
@@ -123,6 +108,12 @@ jobs:
         with:
           distribution: temurin
           java-version-file: .tool-versions
-      - run: asdf exec apalache-mc version
-      - run: asdf exec just deps
-      - run: asdf exec just test-apalache
+      - uses: kokjinsam/setup-just@b9f410dbf89011f35a769946349ac7e2f040dbd0 # v1.0.0
+        with:
+          version-type: strict
+          version-file: .tool-versions
+      - uses: kokjinsam/setup-apalache@0fd33ad7d7b5a4d138b93e32abdd31fd6b6de3b5
+        with:
+          version-file: .tool-versions
+      - run: just deps
+      - run: just test-apalache
